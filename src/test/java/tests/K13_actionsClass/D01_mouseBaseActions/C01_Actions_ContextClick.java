@@ -18,23 +18,26 @@ public class C01_Actions_ContextClick extends TestBase_Each {
         driver.get("https://testotomasyonu.com/click");
 
         //2- “DGI Drones” uzerinde sag click yapin
-       WebElement  dgi= driver.findElement(By.xpath("//img[@id='pic2_thumb']"));
-       ReusableMethods.bekle(1);
+        WebElement dgiDronesElementi = driver.findElement(By.id("hot-spot"));
 
-       Actions act= new Actions(driver);
+        Actions actions = new Actions(driver);
+        ReusableMethods.bekle(1);
 
-       act.contextClick(dgi);
-
-
+        actions.contextClick(dgiDronesElementi)
+                .perform();
 
         //3- Alert’te cikan yazinin “Tebrikler!... Sağ click yaptınız.” oldugunu test edin.
-        String expVal="Tebrikler!... Sağ click yaptınız.";
-        Assertions.assertEquals(expVal, driver.switchTo().alert().getText());
+        String expectedYazi = "Tebrikler!... Sağ click yaptınız.";
+        String actualYazi = driver.switchTo()
+                                    .alert()
+                                    .getText();
 
-        driver.switchTo().alert().accept();
+        Assertions.assertEquals(expectedYazi,actualYazi);
 
         //4- Tamam diyerek alert’i kapatin
-
+        driver.switchTo()
+                .alert()
+                .accept();
 
 
 
