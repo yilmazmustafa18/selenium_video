@@ -14,13 +14,17 @@ public class TestBase_Each {
 
     @BeforeEach
     public void setup(){
+
+        System.setProperty("webdriver.chrome.driver", "C:\\Program Files\\Google\\chromedriver.exe");
+
+
         driver= new ChromeDriver();
         driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(30));
     }
 
     @AfterEach
     public void teardown(){
-        driver.quit();
+        if (driver != null) { driver.quit(); }
     }
 }
